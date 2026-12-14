@@ -1,7 +1,7 @@
 ---
 title: "From APIs to Intents: The End of Procedural Machine Communication"
-date: 2026-04-09T23:45:00-04:00
-draft: true
+date: 2026-12-14T12:00:00-06:00
+draft: false
 
 categories: [llm]
 tags: [agent, llm, api, intent, architecture, aip, mcp, a2a, future]
@@ -10,7 +10,7 @@ author: "Josh Rickard"
 
 I've spent years building integrations. REST APIs, SOAP endpoints, gRPC services, GraphQL queries, webhook receivers, message queues, etc. If two systems needed to talk, I've probably wired them together at some point. And every single time, the pattern is the same: I read the docs, I learn the endpoints, I map the parameters, I handle the auth, I write the glue code, and I pray the vendor doesn't push a breaking change on a Friday afternoon.
 
-This is how machine-to-machine communication has worked for decades. The caller must know **exactly** what to ask for, **exactly** how to ask for it, and **exactly** where to send the request. It works. But I believe we're at the beginning of a fundamental shift -- one where machines stop speaking in rigid procedures and start speaking in **intents**.
+This is how machine-to-machine communication has worked for decades. The caller must know **exactly** what to ask for, **exactly** how to ask for it, and **exactly** where to send the request. It works. But I believe we're at the beginning of a fundamental shift, one where machines stop speaking in rigid procedures and start speaking in **intents**.
 
 This post is a deep dive into that shift. I'm going to trace the evolution of API paradigms, show you where LLMs have already started changing the game, introduce the concept of intent-based communication, walk through the emerging protocol landscape, and give you an honest critical analysis of where this breaks down. This isn't a prediction about next quarter. This is about the architectural trajectory of how systems will communicate over the next decade.
 
@@ -26,7 +26,7 @@ If you've ever worked with SOAP, you know the pain. The schemas were rigid, the 
 
 ### REST
 
-REST stripped away the ceremony. Resources instead of methods. HTTP verbs instead of SOAP actions. JSON instead of XML. Stateless interactions instead of session-bound conversations. Roy Fielding's dissertation gave us an architectural style that became the dominant paradigm for web APIs, and for good reason -- it was simpler, more flexible, and mapped naturally to HTTP.
+REST stripped away the ceremony. Resources instead of methods. HTTP verbs instead of SOAP actions. JSON instead of XML. Stateless interactions instead of session-bound conversations. Roy Fielding's dissertation gave us an architectural style that became the dominant paradigm for web APIs, and for good reason. It was simpler, more flexible, and mapped naturally to HTTP.
 
 But REST still requires the caller to know a lot. You need to know the resource URIs (`/api/v2/users/123`), the supported HTTP methods, the parameter names and formats, the authentication mechanism, the pagination scheme, and the error response structure. You're still writing procedural code that says "send this exact request to this exact endpoint with these exact parameters."
 
@@ -47,25 +47,25 @@ GraphQL was the first meaningful step toward declarative data access. Instead of
 }
 ```
 
-This is significant. The client is expressing **what** it wants, not **how** to get it. It doesn't know or care whether `user` and `recentOrders` come from the same database, different microservices, or a cache layer. The server resolves the query. This is already a move toward intent -- "give me this shape of data" rather than "call these three endpoints and assemble the results."
+This is significant. The client is expressing **what** it wants, not **how** to get it. It doesn't know or care whether `user` and `recentOrders` come from the same database, different microservices, or a cache layer. The server resolves the query. This is already a move toward intent: "give me this shape of data" rather than "call these three endpoints and assemble the results."
 
 But GraphQL still requires schema knowledge. You need to know the types, the fields, the arguments, and the relationships. The abstraction is over data shape, not over purpose.
 
 ### gRPC
 
-gRPC optimized for performance with Protocol Buffers, strong typing, and bidirectional streaming. It's excellent for service-to-service communication in microservice architectures. But from an abstraction standpoint, gRPC is actually a step backward -- callers must know exact service definitions, exact method signatures, and exact protobuf message structures. The trade-off is performance and type safety for tight coupling.
+gRPC optimized for performance with Protocol Buffers, strong typing, and bidirectional streaming. It's excellent for service-to-service communication in microservice architectures. But from an abstraction standpoint, gRPC is actually a step backward. Callers must know exact service definitions, exact method signatures, and exact protobuf message structures. The trade-off is performance and type safety for tight coupling.
 
-| As a side note, I still [believe](https://github.com/modelcontextprotocol/modelcontextprotocol/discussions/1144) we should have used gRPC over the existing MCP model.
+> As a side note, I still [believe](https://github.com/modelcontextprotocol/modelcontextprotocol/discussions/1144) we should have used gRPC over the existing MCP model.
 
 ### The Pattern
 
-Here's what matters: **SOAP abstracted the transport. REST abstracted the protocol. GraphQL abstracted the data shape.** Each generation removed a layer of implementation detail from the caller. The next logical step in this progression is to abstract away the **entire call sequence** -- to move from "call this endpoint with these parameters" to "here's what I'm trying to accomplish."
+Here's what matters: **SOAP standardized the contract. REST standardized the interface. GraphQL let the client declare the shape of the data.** Each generation removed some implementation detail from the caller. The next logical step in this progression is to abstract away the **entire call sequence**. Move from "call this endpoint with these parameters" to "here's what I'm trying to accomplish."
 
 That's the intent paradigm.
 
 ## LLMs Already Changed the Game (You Just Didn't Notice)
 
-Here's the thing -- if you've used function calling or tool use with any major LLM provider, you've already experienced proto-intent-based communication. You just might not have framed it that way.
+If you've used function calling or tool use with any major LLM provider, you've already experienced proto-intent-based communication. You just might not have framed it that way.
 
 When OpenAI launched function calling in June 2023, they introduced a pattern that fundamentally changed how APIs get consumed. Instead of a developer writing procedural code to call an API, you describe what tools are available (using JSON Schema), and the model decides **when** and **how** to use them based on the user's natural language request.
 
@@ -121,9 +121,9 @@ There are two categories of constraints, and this distinction matters:
 
 * **Hard constraints** are non-negotiable. Violate any one of them and the response is invalid. The flight must depart from STL. It must arrive at LAX. It must cost less than $800.
 
-* **Soft constraints** are preferences with priorities. A window seat is strongly preferred (0.8) but not required. Arriving before 9AM is moderately preferred (0.6) but negotiable. This allows the receiving system to rank solutions and make trade-offs -- something a traditional API request cannot express at all.
+* **Soft constraints** are preferences with priorities. A window seat is strongly preferred (0.8) but not required. Arriving before 9AM is moderately preferred (0.6) but negotiable. This allows the receiving system to rank solutions and make trade-offs, something a traditional API request cannot express at all.
 
-| Intents are semantically richer than API calls
+> Intents are semantically richer than API calls
 
 They carry context, priorities, and flexibility that procedural requests simply cannot encode. And that context is exactly what autonomous agents need to negotiate, compare, and make decisions on your behalf.
 
@@ -141,25 +141,25 @@ MCP adoption is real. Claude Desktop, ChatGPT, VS Code with Copilot, Cursor, and
 
 ### Agent-to-Agent Protocol (A2A)
 
-A2A was released as open-source in March of 2026 and tackles the agent-to-agent collaboration problem. Where MCP connects an agent to its tools, A2A connects agents to other agents.
+A2A was announced by Google as an open protocol in April 2025 and donated to the Linux Foundation that June. It tackles the agent-to-agent collaboration problem. Where MCP connects an agent to its tools, A2A connects agents to other agents.
 
-A2A's core concepts include"
+A2A's core concepts include:
 
-* Agent Cards - discovery documents describing capabilities
-* Tasks - long-running collaborative workflows
-* opacity principle - where agents collaborate without exposing internal state. 
+* **Agent Cards**: discovery documents describing capabilities
+* **Tasks**: long-running collaborative workflows
+* **Opacity principle**: agents collaborate without exposing internal state
 
 It uses JSON-RPC 2.0 over HTTP with support for synchronous, streaming, and async communication.
 
-A2A represents a meaningful step toward intent-based interaction. Agents discover each other through capability descriptions rather than hardcoded endpoints, and tasks are collaborative rather than procedural. But A2A's task model is still relatively structured -- it's closer to "delegate this task" than "resolve this intent."
+A2A represents a meaningful step toward intent-based interaction. Agents discover each other through capability descriptions rather than hardcoded endpoints, and tasks are collaborative rather than procedural. But A2A's task model is still relatively structured. It's closer to "delegate this task" than "resolve this intent."
 
 ### Intent-Based Agent Interconnection Protocol (IAIP)
 
-IAIP a draft IETF [RFC](https://datatracker.ietf.org/doc/draft-sun-zhang-iaip/) is the most explicitly intent-focused protocol in the landscape. IOAIPO operates as a Gateway layer and introduces a three-layer intent model:
+IAIP is a draft IETF [Internet-Draft](https://datatracker.ietf.org/doc/draft-sun-zhang-iaip/) and the most explicitly intent-focused protocol in the landscape. It operates as a Gateway layer and introduces a three-layer intent model:
 
-1. **Human intent** -- unstructured natural language ("I need a flight to LA")
-2. **Task intent** -- abstract objectives with constraints
-3. **Intent descriptors** -- machine-interpretable routing data with semantic vectors
+1. **Human intent**: unstructured natural language ("I need a flight to LA")
+2. **Task intent**: abstract objectives with constraints
+3. **Intent descriptors**: machine-interpretable routing data with semantic vectors
 
 IAIP draws directly from [Intent-Based Networking (IBN)](https://www.ibm.com/think/topics/intent-based-networking), a mature concept in network management where administrators declare desired outcomes ("ensure video traffic gets priority") and the system figures out the configuration. Cisco and Juniper have productized IBN for years. IAIP applies the same principle to agent communication.
 
@@ -188,25 +188,25 @@ I would be doing you a disservice if I presented this as a smooth, inevitable tr
 
 ### The Reliability Problem
 
-This is the biggest one. Current LLMs fail to select the correct tool roughly half the time in unconstrained scenarios, according to LangChain's analysis of production agent deployments. Even Gorilla, a research project specifically fine-tuned for API calling, demonstrated that GPT-4 "hallucinates the wrong usage of an API call" with concerning frequency.
+This is the biggest one. LLMs still make tool-selection and argument errors. [Gorilla](https://arxiv.org/abs/2305.15334) is a model fine-tuned specifically for API calling, and it exists because general-purpose LLMs hallucinate incorrect API usage.
 
 Intent-based systems compound this problem. A misinterpreted intent at the routing layer means the entire downstream execution is wrong. And unlike a procedural API call that either works or throws a clear error, a misrouted intent may produce a plausible-looking but incorrect result. You might not even know it failed.
 
-For a traditional REST call, failure is binary: you get a 200 or you get an error. For an intent, failure can be **semantic** -- the system does something, but it's not what you meant. That's a fundamentally harder problem to detect, debug, and recover from.
+For a traditional REST call, failure is binary: you get a 200 or you get an error. For an intent, failure can be **semantic**. The system does something, but it's not what you meant. That's a fundamentally harder problem to detect, debug, and recover from.
 
 ### The Ambiguity Problem
 
-Natural language is inherently ambiguous, and structured intents inherit some of that ambiguity. "Transfer $500" could mean a bank transfer, a file transfer, or a data migration depending on context. Even with structured intent objects, different agents may interpret the same constraints differently. What does "budget < $800" mean -- total including taxes and fees, or base price?
+Natural language is inherently ambiguous, and structured intents inherit some of that ambiguity. "Transfer $500" could mean a bank transfer, a file transfer, or a data migration depending on context. Even with structured intent objects, different agents may interpret the same constraints differently. What does "budget < $800" mean: total including taxes and fees, or base price?
 
 The IAIP draft addresses this with three-layer intent decomposition (human intent, task intent, intent descriptor), but the translation between layers is where errors creep in. Each layer of decomposition is an opportunity for semantic drift.
 
 ### The Determinism Problem
 
-Traditional APIs are deterministic. The same input always produces the same output. This is critical for testing, auditing, compliance, and debugging. Intent-based communication is inherently stochastic -- the same natural language intent may be interpreted differently depending on context, model state, or available agents.
+Traditional APIs are deterministic. The same input always produces the same output. This is critical for testing, auditing, compliance, and debugging. Intent-based communication is inherently stochastic. The same natural language intent may be interpreted differently depending on context, model state, or available agents.
 
-For regulated industries -- finance, healthcare, government -- this non-determinism is a potential dealbreaker without additional verification layers. If an auditor asks "why did your agent transfer $5,000 to this vendor?", you need a deterministic audit trail, not "the model interpreted the intent this way at that time."
+For regulated industries (finance, healthcare, government) this non-determinism is a potential dealbreaker without additional verification layers. If an auditor asks "why did your agent transfer $5,000 to this vendor?", you need a deterministic audit trail, not "the model interpreted the intent this way at that time."
 
-This is solvable (deterministic guardrails around stochastic interpretation), but it adds complexity. You end up with hybrid architectures where the intent layer handles understanding and the execution layer enforces rules. That's a reasonable pattern, but it means intent-based systems aren't simpler than procedural ones -- they're differently complex.
+This is solvable (deterministic guardrails around stochastic interpretation), but it adds complexity. You end up with hybrid architectures where the intent layer handles understanding and the execution layer enforces rules. That's a reasonable pattern, but it means intent-based systems aren't simpler than procedural ones. They're differently complex.
 
 ### The Security Surface
 
@@ -221,41 +221,49 @@ The MCP specification itself acknowledges this directly: tool descriptions "shou
 
 ### The Agent Communication Trilemma
 
-A research survey by Yang et al. (April 2025) identifies a fundamental constraint they call the **Agent Communication Trilemma**: you cannot simultaneously optimize for **versatility** (supporting diverse message types), **efficiency** (minimizing computational costs), and **portability** (ease of implementation).
+The Agora paper ([Marro et al., 2024](https://arxiv.org/abs/2410.11905)), summarized in the April 2025 [Yang et al. protocol survey](https://arxiv.org/abs/2504.16736), describes the **Agent Communication Trilemma**: you cannot easily optimize for **versatility** (supporting diverse message types), **efficiency** (minimizing computational costs), and **portability** (ease of implementation) at the same time.
 
-Intent-based protocols that support rich, flexible message types (high versatility) will be computationally expensive (low efficiency) and hard to implement (low portability). This isn't a solvable engineering problem -- it's a fundamental trade-off. Different domains will make different choices along this triangle, which is why I don't think a single intent protocol will rule them all.
+Intent-based protocols that support rich, flexible message types (high versatility) tend to be computationally expensive (low efficiency) and hard to implement (low portability). This is, in my view, a fundamental trade-off rather than something engineering alone will solve. Agora proposes LLM-negotiated protocols as one way around it. Different domains will make different choices along this triangle, which is why I don't think a single intent protocol will rule them all.
 
 ### The Latency and Cost Problem
 
-Intent interpretation adds a computational layer that pure API calls don't have. Every intent must be parsed, semantically matched, and routed -- operations that involve LLM inference or at minimum heavyweight vector similarity computation. For high-throughput, low-latency systems (trading, real-time telemetry, streaming data pipelines), intent-based routing may never be appropriate.
+Intent interpretation adds a computational layer that pure API calls don't have. Every intent must be parsed, semantically matched, and routed. These operations involve LLM inference or at minimum heavyweight vector similarity computation. For high-throughput, low-latency systems (trading, real-time telemetry, streaming data pipelines), intent-based routing may never be appropriate.
 
 The future likely involves hybrid architectures: intent-based communication handles novel, complex, or ambiguous requests while traditional APIs handle known, high-frequency, deterministic patterns. The intent layer is the thinking layer. The API layer is the doing layer. Knowing when to use which is an architectural judgment call.
 
 ### The Standardization Race
 
-As of early 2026, there are at least 17 competing agent protocols at various maturity levels. The XKCD "Standards" comic applies perfectly -- every new standard meant to unify previous ones just adds another standard. The merger of IBM's Agent Communication Protocol (ACP) into A2A under the Linux Foundation is a positive signal toward consolidation, but MCP and A2A remain separate ecosystems with different governance models. Add in IAIP, NLIP, ANP, Agora, and others, and you have a fragmented landscape that may slow adoption.
+The April 2025 [Yang et al. survey](https://arxiv.org/abs/2504.16736) already catalogued a dozen or more agent protocols at various maturity levels, and more have appeared since. The XKCD "Standards" comic applies perfectly: every new standard meant to unify previous ones just adds another standard. The merger of IBM's Agent Communication Protocol (ACP) into A2A under the Linux Foundation is a positive signal toward consolidation, but MCP and A2A remain separate ecosystems with different governance models. Add in IAIP, NLIP, ANP, Agora, and others, and you have a fragmented landscape that may slow adoption.
+
+### The Simplest-Solution Objection
+
+The strongest counterargument is that none of this needs a new paradigm. Write precise OpenAPI specs and tool descriptions, give an LLM access, and let function calling do the rest. For a single application with known endpoints, that works today, and Anthropic's own guidance in *Building Effective Agents* is to find "the simplest solution possible, and only increasing complexity when needed."
+
+I think that's right for closed systems. Intent-based communication earns its complexity only when the caller doesn't know in advance who can fulfill the request, when multiple parties have to negotiate trade-offs (the soft constraints from earlier), or when the set of capabilities changes faster than anyone can hand-wire integrations. Better descriptions make known endpoints easier for a model to use. They don't help with discovery, negotiation, or partial fulfillment.
+
+It's also worth admitting that declarative requests aren't new. SQL, Kubernetes manifests, Terraform, and intent-based networking all let the caller state a desired outcome and leave the how to the system. What's new is the interpreter: a model that can handle ambiguous, incomplete requests instead of a fixed grammar. That is exactly where the reliability, determinism, and security problems above come from.
 
 ## The "AI-API Gap" and Why It Matters Now
 
-Postman's 2025 State of the API report surfaced a data point that crystallizes where we are in this transition: **89% of developers use AI tools, but only 24% design APIs with AI agents in mind**.
+[Postman's 2025 State of the API report](https://www.postman.com/state-of-api/2025/) surfaced a data point that crystallizes where we are in this transition: **89% of developers use generative AI daily, but only 24% design APIs with AI agents in mind**.
 
-That gap is the story. We're in a transition period where APIs are still designed for human developers to consume procedurally, even as AI agents are rapidly becoming the primary consumers. OpenAI alone commands 56% of AI API traffic at 4.2 million calls annually, with Gemini and Llama growing at 3x and 7x respectively.
+That gap is the story. We're in a transition period where APIs are still designed for human developers to consume procedurally, even as AI agents are rapidly becoming the primary consumers.
 
-If you're designing an API today and you're not thinking about how an LLM agent will consume it, you're designing for yesterday's users. This doesn't mean you abandon REST or GraphQL. It means you invest heavily in rich, semantic descriptions of what your endpoints do, clear capability boundaries, and unambiguous parameter documentation. The tool/function schemas used by OpenAI, Anthropic, and Google are effectively a new API description format optimized for LLM consumption -- and they need to be treated with the same rigor as your OpenAPI spec.
+If you're designing an API today and you're not thinking about how an LLM agent will consume it, you're designing for yesterday's users. This doesn't mean you abandon REST or GraphQL. It means you invest heavily in rich, semantic descriptions of what your endpoints do, clear capability boundaries, and unambiguous parameter documentation. The tool/function schemas used by OpenAI, Anthropic, and Google are effectively a new API description format optimized for LLM consumption, and they need to be treated with the same rigor as your OpenAPI spec.
 
-Anthropic's own research on building effective agents (December 2024) makes this explicit: "Treat tool design with equivalent rigor to prompt engineering." That's not a throwaway line. It's a design principle for a world where your API's primary consumer is a model, not a developer.
+Anthropic's [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) (December 2024) makes this explicit: "Tool definitions and specifications should be given just as much prompt engineering attention as your overall prompts." That's not a throwaway line. It's a design principle for a world where your API's primary consumer is a model, not a developer.
 
 ## Where This Is Heading
 
-Let me lay out what I think the trajectory looks like over the next few years.
+Let me lay out what I think the trajectory looks like over the next few years. These are my predictions, not data-backed forecasts, and the further out the date, the less certain they are.
 
 **Near-term (now - 2027):** Hybrid architectures dominate. Traditional APIs handle known, high-frequency interactions. LLM-mediated tool use handles novel or complex requests within closed systems. MCP and A2A gain adoption for tool integration and agent collaboration. API designers start adding richer semantic descriptions to existing endpoints. The "AI-API gap" starts closing.
 
-**Medium-term (2027 - 2030):** Intent-based routing emerges for specific high-value domains -- threat intelligence sharing, travel booking, procurement, scheduling. These are domains where negotiation, trust, and flexibility matter more than raw throughput. IAIP-style semantic routing gets deployed in production. The protocol landscape consolidates around 2-3 major standards. Agent discovery becomes as routine as DNS resolution.
+**Medium-term (2027 - 2030):** I expect intent-based routing to emerge for specific high-value domains: threat intelligence sharing, travel booking, procurement, and scheduling. These are domains where negotiation, trust, and flexibility matter more than raw throughput. IAIP-style semantic routing may get deployed in production. I'd guess the protocol landscape consolidates around 2-3 major standards, and agent discovery becomes as routine as DNS resolution.
 
-**Long-term (2030+):** Intent-based communication becomes the default for novel interactions between unfamiliar systems. Traditional APIs remain for high-frequency, well-defined, performance-critical paths. The boundary between the two blurs as systems learn to dynamically switch between procedural and intent-based communication based on context. Personal agents (as described in the [Agentic Web concept](/article/agentic-web/)) begin to emerge, initially in enterprise settings.
+**Long-term (2030+), and the most speculative:** I expect intent-based communication to become the default for novel interactions between unfamiliar systems. Traditional APIs remain for high-frequency, well-defined, performance-critical paths. The boundary between the two blurs as systems learn to dynamically switch between procedural and intent-based communication based on context. Personal agents (as described in the [Agentic Web concept](/article/agentic-web/)) may begin to emerge, initially in enterprise settings.
 
-The critical insight is that **this isn't a replacement -- it's a new layer**. Just like REST didn't eliminate databases and GraphQL didn't eliminate REST, intent-based communication won't eliminate procedural APIs. It adds a semantic layer on top that handles the messy, ambiguous, negotiation-heavy interactions that procedural APIs were never designed for.
+The critical insight is that **this isn't a replacement. It's a new layer**. Just like REST didn't eliminate databases and GraphQL didn't eliminate REST, intent-based communication won't eliminate procedural APIs. It adds a semantic layer on top that handles the messy, ambiguous, negotiation-heavy interactions that procedural APIs were never designed for.
 
 ## What This Means for Practitioners
 
@@ -263,7 +271,7 @@ If you're building integrations today, here's what I'd focus on:
 
 **Design APIs for machine consumption.** Your tool descriptions, parameter documentation, and capability boundaries are now as important as your endpoint design. Write them like a contract, not an afterthought.
 
-**Invest in semantic richness.** The more context your API exposes about what it does and what it expects, the better LLM agents can use it. Don't just document the parameters -- document the purpose, constraints, and expected outcomes.
+**Invest in semantic richness.** The more context your API exposes about what it does and what it expects, the better LLM agents can use it. Don't just document the parameters. Document the purpose, constraints, and expected outcomes.
 
 **Build for composability.** The MCP pattern of servers-as-clients creating capability graphs is going to become a dominant architecture. Design your services to be both providers and consumers of capabilities.
 
