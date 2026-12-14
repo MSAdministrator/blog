@@ -3,14 +3,17 @@
 echo -e "\033[0;32mDeploying updates to GitHub...\033[0m"
 
 # Ensure public submodule is on master branch
-cd public
+cd public || exit 1
 git checkout master
 git fetch origin
 git reset --hard origin/master
 cd ..
 
 # Build the project (using Hugo modules for v4 theme)
-hugo
+if ! hugo; then
+  echo -e "\033[0;31mERROR: Hugo build failed. Aborting deploy.\033[0m"
+  exit 1
+fi
 
 # Verify RSS feed was generated
 if [ ! -f "public/index.xml" ]; then
@@ -21,10 +24,13 @@ echo -e "\033[0;32mRSS feed updated successfully.\033[0m"
 
 # Run Pagefind to index the site for search
 echo -e "\033[0;32mIndexing site with Pagefind...\033[0m"
-npx -y pagefind --site public
+if ! npx -y pagefind --site public; then
+  echo -e "\033[0;31mERROR: Pagefind indexing failed. Aborting deploy.\033[0m"
+  exit 1
+fi
 
 # Go To Public folder
-cd public
+cd public || exit 1
 # Add changes to git.
 git add .
 
