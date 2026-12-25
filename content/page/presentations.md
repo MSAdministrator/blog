@@ -13,7 +13,7 @@ I have included a list below of my previous presentations and any relevant links
 
 ## Presentation Slides
 
-* [LLMs: Prompting, Agents, Assitants, Oh My](/data/LLMs_prompting_agents_assistants_oh_my_FINAL.pdf)
+* [LLMs: Prompting, Agents, Assistants, Oh My](/data/LLMs_prompting_agents_assistants_oh_my_FINAL.pdf)
 * Making MITRE ATT&CK Actionable (Behind paywall so unavailable)
 * [py-ews: A cross platform python package to interact with Exchange Web Services](https://github.com/MSAdministrator/py-ews-presentation/blob/master/pyews-presentation.md)
 * [Hunting Phish Kits](http://msadministrator.github.io/presentations/hunting-for-phishkits.html)
@@ -24,16 +24,19 @@ I have included a list below of my previous presentations and any relevant links
 
 ## Past Presentations
 
+* [LLMs: Prompting, Agents, Assistants, Oh My - BSidesKC, April 25, 2026](https://pretalx.com/bsideskc2026/talk/RZ9PHL/) ([slides](/data/LLMs_prompting_agents_assistants_oh_my_FINAL.pdf))
+* [Beyond the Prompt: The Social Costs of Generative Artificial Intelligence - University of Missouri BETR Symposium, April 15, 2026](https://betr.missouri.edu/symposia/) - with J. Scott Christianson
+* [Guardians of the Logs: Monitoring SaaS with the Event Maturity Matrix - BSidesKC, October 7, 2023](https://pretalx.com/bsideskc2023/speaker/NWHY3X/) - with David Tocco
 * [Hunting PhishKits - 2022 CactusCon](https://www.youtube.com/watch?v=PHdvrpntC1g)
 * [atomic-operator: Atomic Red Team Python Execution Framework - 2022 CactusCon](https://www.youtube.com/watch?v=2P9s8qBn1bo)
-* [Making MITRE ATT&CK Actonable - WWHF Weekly Showcase - 2022](https://www.youtube.com/watch?v=1WBw6ZXiFHQ)
+* [Making MITRE ATT&CK Actionable - WWHF Weekly Showcase - 2022](https://www.youtube.com/watch?v=1WBw6ZXiFHQ)
 * [Securing Windows with Group Policy - 2021 CircleCityCon](https://www.youtube.com/watch?v=z2V5aE60u4I)
 * [Hunting Phish Kits - 2021 BSidesKC](https://www.youtube.com/watch?v=E0osvU8kI9g)
 * [Securing Windows with Group Policy - 2021 WildWest Hackin Fest Deadwood](https://www.gotostage.com/channel/3caaf3a50f8a4033921bc6b78451a6e2/recording/0e67ec1bd0474df189027f6640346cb5/watch?source=CHANNEL)
 * [Making MITRE ATT&CK Actionable - 2020 Hacker Halted](https://www.youtube.com/watch?v=Pt2Xy5EFWns)
 * [vOPCDE #3 - Search & Delete: eDiscovery using EWS & Graph APIs](https://www.youtube.com/watch?v=f4wWAAag7II)
 * [py-ews: A cross platform python package to interact with Exchange Web Services - 2019 BSidesSTL](http://www.irongeek.com/i.php?page=videos/bsidesstl2019/1-02-pyews-a-cross-platform-python-package-to-interact-with-exchange-web-services-josh-rickard)
-* [Hunting Phish Kits - 2019 DerbyCon](http://www.irongeek.com/i.php?page=videos/derbycon9/stable-23-hunting-phish-kits-josh-rickard)
+* [Hunting Phish Kits - 2019 DerbyCon](http://www.irongeek.com/i.php?page=videos/derbycon9/stable-23-hunting-phish-kits-josh-rickard) ([InfoConDB archive](https://infocondb.org/con/derbycon/derbycon-90-finish-line/hunting-phish-kits))
 * PowerShell vs Python: A side-by-side comparison - 2019 BSides Springfield (Missouri) - No Video
 * [SECURING WINDOWS WITH (SOME) GROUP POLICY – 2018 SHOWMECON](https://www.irongeek.com/i.php?page=videos/showmecon2018/showmecon-2018-track-2-02-securing-windows-with-group-policy-josh-rickard)
 * [SECURING WINDOWS WITH (SOME) GROUP POLICY – 2018 BSIDESKC](https://bsideskc2018.busyconf.com/activities/5a834efb6d20c70df100006d)
@@ -44,3 +47,5 @@ I have included a list below of my previous presentations and any relevant links
 * [PPRT: POWERSHELL PHISHING RESPONSE TOOLKIT – 2016 SHOWMECON](http://www.irongeek.com/i.php?page=videos/showmecon2016/ir03-powershell-phishing-response-toolkit-josh-rickard)
 * [PPRT: POWERSHELL PHISHING RESPONSE TOOLKIT – 2016 CIRCLE CITY CON](https://circlecitycon2016.sched.com/event/7Mfr/pprt-powershell-phishing-response-toolkit)
 * [SECURING WINDOWS WITH GROUP POLICY – 2015 MORENET ANNUAL CONFERENCE](https://www.slideshare.net/JoshRickard/securing-windowswithgrouppolicy) 
+
+Additional recordings and conference records are available on my [InfoConDB presenter profile](https://infocondb.org/presenter/josh-rickard).

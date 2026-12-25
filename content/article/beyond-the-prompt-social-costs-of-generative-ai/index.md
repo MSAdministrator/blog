@@ -14,3 +14,5 @@ The rapid commercialization of generative artificial intelligence has produced e
 The human toll encompasses a documented pattern of AI-induced mental health crises, including suicide and self-harm linked to anthropomorphic chatbot design, raising novel questions of product liability. The digital commons face degradation through industrialized data scraping that has effectively stripped platforms of their primary legal defenses. Our argument is straightforward: the AI industry's business model is predicated on a fundamental market failure—the privatization of benefit and socialization of cost.
 
 Read the full paper published in the [Business, Entrepreneurship & Tax Law Review](https://scholarship.law.missouri.edu/betr/vol10/iss1/4/) (Vol. 10, Iss. 1, 2026).
+
+The paper is also available as an [SSRN preprint](https://doi.org/10.2139/ssrn.7124738). See the [Papers page](/page/papers/) for the publication record, symposium program, and related references.
