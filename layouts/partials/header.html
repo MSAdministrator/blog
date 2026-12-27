@@ -37,6 +37,11 @@
                 <span class="subtitle">{{ . }}</span>
             {{ end }}
         </div>
+        {{ if .IsHome }}
+            {{ with .Site.GetPage "/books" }}
+                <div class="home-books-link"><a href="{{ .RelPermalink }}">Books by Josh Rickard</a></div>
+            {{ end }}
+        {{ end }}
         <div class="selectors">
           {{ if .Site.Params.enableLightDarkTheme | default false }}
           <div class="light-dark-mode">

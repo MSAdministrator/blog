@@ -104,8 +104,8 @@
         {{ partial "header.html" . }}
     </div>
 
-    {{/* Only index single pages (articles), not list pages */}}
-    {{ if and .IsPage (not .IsHome) }}
+    {{/* Index individual pages and the Books landing page. */}}
+    {{ if or .IsPage (and .IsSection (eq .Section "books")) }}
     <div class="main container" data-pagefind-body>
         {{ block "main" . }}{{ end }}
     </div>
