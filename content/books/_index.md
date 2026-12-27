@@ -1,5 +1,6 @@
 ---
 title: "Books"
+outputs: [HTML]
 description: "Practical notebooks by Josh Rickard for organizing online accounts and coordinating cancer care."
 ---
 

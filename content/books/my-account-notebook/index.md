@@ -3,11 +3,12 @@ title: "My Account Notebook"
 description: "A large-print password organizer with simple online safety reminders, an account index, and help getting back into your accounts."
 subtitle: "A large-print password organizer with simple online safety reminders"
 author: "Josh Rickard"
+type: "page"
+layout: "book"
 weight: 10
 cover: "/images/books/my-account-notebook-cover.jpg"
 cover_alt: "My Account Notebook front cover by Josh Rickard"
 availability: "Paperback and hardcover"
-excludeFromIndex: true
 editions:
   - label: "Paperback on Amazon"
     url: "https://www.amazon.com/dp/B0HW6BLS89"

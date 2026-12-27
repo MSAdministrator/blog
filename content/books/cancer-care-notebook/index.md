@@ -3,11 +3,12 @@ title: "The Cancer Care Notebook"
 description: "A paper organizer for people coordinating cancer care, with space for appointments, medication lists, contacts, and follow-up."
 subtitle: "Appointments, medications, and the things that need doing."
 author: "Josh Rickard"
+type: "page"
+layout: "book"
 weight: 20
 cover: "/images/books/cancer-care-notebook-cover.jpg"
 cover_alt: "The Cancer Care Notebook front cover by Josh Rickard"
 availability: "Paperback preview"
-excludeFromIndex: true
 ---
 
 I made this notebook after helping my dad, John Rickard, through cancer care. We had appointment notes, contact numbers, and reminders in different places. I wanted one place to write down what needed to happen next and who was going to handle it.
