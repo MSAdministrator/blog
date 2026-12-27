@@ -24,9 +24,9 @@ I have included a list below of my previous presentations and any relevant links
 
 ## Past Presentations
 
-* [LLMs: Prompting, Agents, Assistants, Oh My - BSidesKC, April 25, 2026](https://pretalx.com/bsideskc2026/talk/RZ9PHL/) ([slides](/data/LLMs_prompting_agents_assistants_oh_my_FINAL.pdf))
+* [LLMs: Prompting, Agents, Assistants, Oh My - BSidesKC, April 25, 2026](https://pretalx.com/bsideskc2026/talk/RZ9PHL/) ([recording](https://www.youtube.com/watch?v=bTt6c3yekm0) | [slides](/data/LLMs_prompting_agents_assistants_oh_my_FINAL.pdf))
 * [Beyond the Prompt: The Social Costs of Generative Artificial Intelligence - University of Missouri BETR Symposium, April 15, 2026](https://betr.missouri.edu/symposia/) - with J. Scott Christianson
-* [Guardians of the Logs: Monitoring SaaS with the Event Maturity Matrix - BSidesKC, October 7, 2023](https://pretalx.com/bsideskc2023/speaker/NWHY3X/) - with David Tocco
+* [Guardians of the Logs: Monitoring SaaS with the Event Maturity Matrix - BSidesKC, October 7, 2023](https://pretalx.com/bsideskc2023/talk/7QCZK7/) - with David Tocco ([recording](https://www.youtube.com/watch?v=Ug3V2SNyMx0))
 * [Hunting PhishKits - 2022 CactusCon](https://www.youtube.com/watch?v=PHdvrpntC1g)
 * [atomic-operator: Atomic Red Team Python Execution Framework - 2022 CactusCon](https://www.youtube.com/watch?v=2P9s8qBn1bo)
 * [Making MITRE ATT&CK Actionable - WWHF Weekly Showcase - 2022](https://www.youtube.com/watch?v=1WBw6ZXiFHQ)
