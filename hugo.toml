@@ -52,6 +52,8 @@ sectionPagesMenu = "archive"
   # Files are relative to the static/ directory or a URL.
   css_modules = ["/css/books.css"]
   js_modules = []
+  # Optional HTTPS URL for an existing email signup form.
+  book_newsletter_url = ""
 
   # Description and metadata for the search engines
   author = "Josh Rickard"

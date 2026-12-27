@@ -9,6 +9,7 @@ weight: 20
 cover: "/images/books/cancer-care-notebook-cover.jpg"
 cover_alt: "The Cancer Care Notebook front cover by Josh Rickard"
 availability: "Paperback preview"
+resource: "/resources/cancer-appointment-prep"
 ---
 
 I made this notebook after helping my dad, John Rickard, through cancer care. We had appointment notes, contact numbers, and reminders in different places. I wanted one place to write down what needed to happen next and who was going to handle it.

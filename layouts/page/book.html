@@ -11,12 +11,17 @@
                 {{ with .Params.editions }}
                     <ul class="book-editions">
                         {{ range . }}
-                            <li><a href="{{ .url }}">{{ .label }}</a></li>
+                            <li><a href="{{ .url }}" data-book-event="book_retailer_click">{{ .label }}</a></li>
                         {{ end }}
                     </ul>
                 {{ end }}
             </div>
         </div>
+        {{ with .Params.resource }}
+            {{ with site.GetPage . }}
+                <p>Free printable: <a href="{{ .RelPermalink }}">{{ .Title }}</a>.</p>
+            {{ end }}
+        {{ end }}
         {{ .Content }}
     </article>
 {{ end }}

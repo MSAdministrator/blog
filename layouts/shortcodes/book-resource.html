@@ -1,0 +1,7 @@
+<p><a href="{{ .Page.Params.download | relURL }}" download data-book-event="book_resource_download">Download the printable PDF</a></p>
+{{ with site.GetPage .Page.Params.book }}
+    <p>Related book: <a href="{{ .RelPermalink }}">{{ .Title }}</a>.</p>
+{{ end }}
+{{ with site.Params.book_newsletter_url }}
+    <p><a href="{{ . }}">Sign up for occasional book and resource updates</a>.</p>
+{{ end }}

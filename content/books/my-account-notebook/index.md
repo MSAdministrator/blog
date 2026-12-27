@@ -9,6 +9,7 @@ weight: 10
 cover: "/images/books/my-account-notebook-cover.jpg"
 cover_alt: "My Account Notebook front cover by Josh Rickard"
 availability: "Paperback and hardcover"
+resource: "/resources/account-inventory"
 editions:
   - label: "Paperback on Amazon"
     url: "https://www.amazon.com/dp/B0HW6BLS89"

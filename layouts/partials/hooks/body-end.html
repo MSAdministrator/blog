@@ -24,3 +24,7 @@
         }
     });
 </script>
+
+{{ if or (eq .Section "books") (eq .Section "resources") }}
+<script src="{{ "/js/book-events.js" | relURL }}" defer></script>
+{{ end }}
