@@ -7,6 +7,7 @@ type: "page"
 layout: "book"
 weight: 20
 cover: "/images/books/cancer-care-notebook-cover.jpg"
+images: ["/images/books/cancer-care-notebook-share.jpg"]
 cover_alt: "The Cancer Care Notebook front cover by Josh Rickard"
 availability: "Paperback preview"
 ---

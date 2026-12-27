@@ -7,6 +7,8 @@ categories: [security, automation]
 tags: [ai, llm, claude, cursor, chatgpt, threat-hunting, SOC, productivity]
 author: "Josh Rickard"
 original_url: "https://dispatch.thorcollective.com/p/how-i-use-llms-for-security-work-e7f"
+sitemap:
+  disable: true
 ---
 
 I previously wrote a blog for THOR Collective Dispatch about some basic examples of different approaches when it comes to LLMs. It was cool and I hope it truly helps those starting out but I wanted to follow up and share some other more specific examples, including more "advanced" patterns that have worked for me over the past year or so.

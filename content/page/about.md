@@ -1,5 +1,6 @@
 ---
 title: "About"
+description: "Josh Rickard is a security researcher, software engineer, open-source contributor, and author of practical notebooks."
 date: 2023-01-30T12:51:23-04:00
 draft: false
 

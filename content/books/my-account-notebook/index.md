@@ -7,6 +7,7 @@ type: "page"
 layout: "book"
 weight: 10
 cover: "/images/books/my-account-notebook-cover.jpg"
+images: ["/images/books/my-account-notebook-share.jpg"]
 cover_alt: "My Account Notebook front cover by Josh Rickard"
 availability: "Paperback and hardcover"
 editions:
