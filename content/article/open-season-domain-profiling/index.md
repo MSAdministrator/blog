@@ -8,6 +8,8 @@ tags: [domain,dns,enrichment,python]
 author: "Josh Rickard"
 ---
 
+> This post was also published in [The Thor Collective's Dispatch](https://dispatch.thorcollective.com/p/open-season-domain-profiling).
+
 I hope you enjoyed the last post about [CZDS](https://dispatch.thorcollective.com/p/open-season-czds), but I wanted to write another one explicitly related to my experience and how you can profile a domain address.
 
 All of this derived from a tool I wrote called [domain-profiler](https://github.com/MSAdministrator/domain-profiler) (and the other blog gave me an itch).

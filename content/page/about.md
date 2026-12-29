@@ -23,7 +23,7 @@ I'm especially interested in the intersection of threat research, behavioral det
 
 ## Now
 
-I work on threat research and detection engineering at Sublime Security, with a focus on improving phishing defense through better behavioral detections, research workflows, and tooling.
+I'm seeking my next opportunity in security research, software engineering, or applied AI. I'm particularly interested in building scalable defensive systems, improving detection and validation workflows, and exploring how AI can help defenders.
 
 This site is where I share what I learn: detection and automation ideas, open-source projects, defensive security research, and occasional thoughts on the social and technical consequences of AI.
 
@@ -32,9 +32,9 @@ This site is where I share what I learn: detection and automation ideas, open-so
 
 ### Threat Research Engineer
 
-#### Sublime Security / June 2026 to Present
+#### Sublime Security / June 2026 to December 2026
 
-I research threats and build detections, tooling, and frameworks that help make phishing defense more effective, scalable, and understandable.
+Researched threats and built detections, tooling, and frameworks to help make phishing defense more effective, scalable, and understandable.
 
 ### Detection Engineer 2
 
@@ -115,18 +115,21 @@ You can see a full list of my open-source projects on [GitHub](https://github.co
 
 ### ✍ Blog & Writing
 
-I write here on [Lets Automate It](https://letsautomate.it) about threat detection, automation, software, security research, and the changing relationship between people and AI. You can find additional writing, interviews, and mentions on the [Press page](https://letsautomate.it/page/press/).
+I write here on [Lets Automate It](https://letsautomate.it) about threat detection, automation, software, security research, and the changing relationship between people and AI. You can find additional writing, interviews, and mentions on the [Press page](https://letsautomate.it/page/press/), including [externally published articles](/page/press/#external-publications).
 
 ### ✍ Publications
 
-- [Beyond the Prompt: The Social Costs of Generative Artificial Intelligence](https://scholarship.law.missouri.edu) (with J. Scott Christianson) - Examines the environmental, societal, and infrastructure costs of the generative-AI boom
+- [Beyond the Prompt: The Social Costs of Generative Artificial Intelligence](https://scholarship.law.missouri.edu/betr/vol10/iss1/4/) (with J. Scott Christianson) - Examines the environmental, societal, and infrastructure costs of the generative-AI boom
 
 ## Recognitions
 
 - Official maintainer of the [Atomic Red Team](https://atomicredteam.io/maintainers/) project
 - Past President and Board Member of the Central Missouri InfraGard chapter
-- 2019 SC Media Reboot Leadership Awards [Influencer](https://www.scmagazine.com/home/events/reboot-leadership-awards-2019/josh-rickard-swimlane/)
+- 2019 SC Media Reboot Leadership Awards [Influencer](https://www.scworld.com/news/josh-rickard-swimlane)
 - Contributing author to *Tribe of Hackers: Blue Team*
+- Runner-up in the 2019 [Microsoft Graph Security Hackathon](https://www.microsoft.com/en-us/security/blog/2019/04/01/announcing-microsoft-graph-security-hackathon-winners/) with the Swimlane team
+
+See [Technical Contributions](/page/open-source-projects/#technical-contributions) for independent acknowledgments and downstream reuse of my open-source work.
 
 ## Past Presentations
 

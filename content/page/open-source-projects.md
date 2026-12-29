@@ -11,6 +11,38 @@ target: "_blank"
     
 Below is a list of open-source projects I have started or contributed heavily to:
 
+* **[OSCO - Open Security Capability Ontology](https://github.com/IterativeSecurity/OSCO)**
+    * A vendor-neutral ontology that maps security capabilities across platforms, tools, and frameworks.
+* **[atomic-operator](https://github.com/swimlane/atomic-operator)**
+    * A Python framework for executing Atomic Red Team tests across multiple operating-system environments.
+    * Type: Python
+    * Package Repository: https://pypi.org/project/atomic-operator/
+* **[atomic-red-team](https://pypi.org/project/atomic-red-team/)**
+    * Python package for working with the Atomic Red Team project, distinct from the upstream project itself.
+    * Type: Python
+* **[saas-ips](https://github.com/MSAdministrator/saas-ips)**
+    * A Python package and CLI to collect known IP ranges for SaaS providers.
+    * Type: Python
+    * Package Repository: https://pypi.org/project/saas-ips/
+* **[CZDS](https://github.com/MSAdministrator/czds)**
+    * A Python package and CLI for working with ICANN's Centralized Zone Data Service.
+    * Type: Python
+    * Package Repository: https://pypi.org/project/czds/
+    * [Blog post](/article/open-season-czds/) | [Vulners tool listing](https://vulners.com/kitploit/KITPLOIT:TOOLS-GITHUB-MSADMINISTRATOR-CZDS)
+* **[enrichment-mcp](https://github.com/MSAdministrator/enrichment-mcp)**
+    * A Model Context Protocol server for enriching security observables using configured services.
+    * Type: Python
+* **[mailtrail](https://github.com/MSAdministrator/mailtrail)**
+    * A Python and Docker project for collecting recent Exchange and Office 365 messages and exporting them as JSON or forwarding them to supported platforms.
+    * Type: Python, Docker
+    * Package Repository: https://pypi.org/project/mailtrail/
+* **[dominions](https://pypi.org/project/dominions/)**
+    * Python package for comparing domains using confusables and string similarity. I contributed the packaging; the original work is credited to Nick Tausek.
+    * Type: Python
+* **[swimmy](https://github.com/swimlane/swimmy)**
+    * A Python Slack bot for interacting with Swimlane.
+    * Type: Python
+
 * **[speedtweet](https://github.com/MSAdministrator/speedtweet)**
     * This docker-compose project will check your internet speed against a specified threshold and if below it will tweet at the provided account about your current internet speeds.
     * Type: Docker
@@ -29,6 +61,7 @@ Below is a list of open-source projects I have started or contributed heavily to
     * A Python package helps with investigating, analyzing and extracting an MSI (Windows Installer) file.
     * Type: Python
     * Package Repository: https://pypi.org/project/msi-utils/
+    * Independent technical acknowledgment: [Analyzing a Stealer MSI using msitools](https://forensicitguy.github.io/analyzing-stealer-msi-using-msitools/) by Tony Lambert (February 12, 2022).
 * **[elastic-agent-setup](https://github.com/MSAdministrator/elastic-agent-setup)**
     * A python package to install and enroll an Elastic Agent on multiple host operating systems.
     * Type: Python
@@ -81,14 +114,12 @@ Below is a list of open-source projects I have started or contributed heavily to
     * A PowerShell Module to upgrade your system from PowerShell 2 to 5
     * Type: PowerShell
     * Package Repository: https://www.powershellgallery.com/packages/UpgradePowerShell
+    * [2019 module manifest](https://www.powershellgallery.com/packages/UpgradePowerShell/1.0.1.11/Content/UpgradePowerShell.psd1) — historical attribution to Josh Rickard / MSAdministrator and Iterative Security.
 * **[msadministratorbizcard](https://github.com/MSAdministrator/msadministratorbizcard)**
     * A NPM package that contains my digital business card
     * Type: JavaScript
 * **[PSDigitalOcean](https://github.com/MSAdministrator/PSDigitalOcean)**
     * This PowerShell Module can be used to interact with the DigitalOcean APIs
-    * Type: PowerShell
-* **[WriteLogEntry](https://github.com/MSAdministrator/WriteLogEntry)**
-    * A PowerShell helper function to create and write information to a log file
     * Type: PowerShell
 * **[FizzBuzzPS](https://github.com/MSAdministrator/FizzBuzzPS)**
     * A sample project to get FizzBuzz
@@ -114,7 +145,7 @@ Below is a list of open-source projects I have started or contributed heavily to
     * A Template PowerShell Module
     * Type: PowerShell
 * **[LocalChocolateyPackage](https://github.com/MSAdministrator/LocalChocolateyPackage)**
-    * A PowerShell Module to create and install local Chocolatey packages (nupkg)**
+    * A PowerShell Module to create and install local Chocolatey packages (nupkg)
     * Type: PowerShell
     * Package Repository: https://www.powershellgallery.com/packages/LocalChocolateyPackage
 * **[PSQueue](https://github.com/MSAdministrator/PSQueue)**
@@ -124,7 +155,7 @@ Below is a list of open-source projects I have started or contributed heavily to
     * A PowerShell helper function to create and write information to a log file
     * Type: PowerShell
 * **[PPRT: PowerShell Phishing Response Toolkit](https://github.com/MSAdministrator/PPRT)**
-    * This PowerShell Module is designed to send notifications to hosting companies that host phishing URLs by utilizing the major WHOIS/RDAP Abuse Point of Contact (POC)** information
+    * This PowerShell Module is designed to send notifications to hosting companies that host phishing URLs by utilizing the major WHOIS/RDAP Abuse Point of Contact (POC) information
     * Type: PowerShell
 * **[CreateProfile](https://github.com/MSAdministrator/CreateProfile)**
     * PowerShell Module that uses WINAPI to create system profiles
@@ -144,3 +175,13 @@ Below is a list of open-source projects I have started or contributed heavily to
 * **[POSH-NotifyGroupOwnerManager](https://github.com/MSAdministrator/POSH-NotifyGroupOwnerManager)**
     * This module is for notifying the manager of the person that owns a group to verify that the correct ownership is setup
     * Type: PowerShell
+
+
+## Technical Contributions
+
+Independent acknowledgments and examples of how my work has been referenced or reused by others:
+
+* **[Kubernetes Windows user-profile code](https://cos.googlesource.com/third_party/kubernetes/%2B/7955a2865c34fa49484831b3c9bdbc404ce00cbd/cluster/gce/windows/testonly/user-profile.psm1)** — historical code in the public Kubernetes source mirror credits Thom Schumacher and me for Windows user-profile management functions. The [Windows 1803 implementation](https://cos.googlesource.com/third_party/kubernetes/%2B/1a0a841abe0c5faac99af18e3b00672daf7c86bc/cluster/gce/win1803/user-profile.psm1) preserves the same attribution.
+* **[Analyzing a Stealer MSI using msitools](https://forensicitguy.github.io/analyzing-stealer-msi-using-msitools/)** — Tony Lambert (February 12, 2022) acknowledged my feedback and `msi-utils` for helping reduce MSI triage time. The article is also [preserved by ORKL](https://archive.orkl.eu/0d723bfe45d037abfc1926e92e6dc1126fadda5e.pdf).
+* **[ARTHIR - OSDFCon 2021](https://s3.amazonaws.com/resources.osdfcon.org/presentations/2021/Michael_Gough_ARTHIR_OSDFCon_2021.pdf#page=2)** — Michael Gough acknowledged me alongside Olaf Hartong.
+* **[PSAttck source credit](https://www.powershellgallery.com/packages/PSAttck/2.0.0/Content/Public%5CGet-AttckTechnique.ps1)** — source comments preserve my name and MSAdministrator handle (PSAttck 2.0.0).

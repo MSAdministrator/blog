@@ -12,4 +12,4 @@ One of the major benefits of Atomic Red Team is that it enables security teams t
 
 Each atomic in the library simulates a known adversary behavior associated with a given technique. Each of these tests are meant to help security professionals understand how a technique works (in other words, what malicious looks like) and enable them to test their defensive controls.
 
-[Read More](https://redcanary.com/blog/atomic-operator/)
+[Read More](https://redcanary.com/blog/testing-and-validation/atomic-red-team/atomic-operator/) | [Zscaler publication](https://www.zscaler.com/blogs/cybersecurity-best-practices/atomic-operator)
