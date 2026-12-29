@@ -13,6 +13,7 @@ Below are links to television interviews, articles I have been quoted or feature
 ## Television & Video
 
 ### December 2026
+* [Bothwell Regional remains open amidst ongoing computer system outage](https://abc17news.com/news/sedalia/2026/12/14/bothwell-regional-remains-open-amidst-ongoing-computer-system-outage/) - ABC 17 News (KMIZ), interview
 * [Suspected cyberattack hits multiple state unemployment websites, including Missouri](https://abc17news.com/news/missouri/2026/12/10/suspected-cyberattack-hits-multiple-state-unemployment-websites-including-missouri/) - ABC 17 News (KMIZ), video segment ([MP4](https://vz-9a0191b3-e78.b-cdn.net/5ae47a92-8e04-47eb-baf1-61515f09823b/play_720p.mp4) | [HLS stream](https://vz-9a0191b3-e78.b-cdn.net/5ae47a92-8e04-47eb-baf1-61515f09823b/playlist.m3u8))
 
 ## Quoted
