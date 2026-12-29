@@ -1,0 +1,22 @@
+{{ define "main" }}
+    <article class="book-page">
+        <p><a href="{{ .CurrentSection.RelPermalink }}">All books</a></p>
+        <div class="book-detail">
+            <img src="{{ .Params.cover | relURL }}" alt="{{ .Params.cover_alt }}" width="240">
+            <div>
+                <h1>{{ .Title }}</h1>
+                <p>{{ .Params.subtitle }}</p>
+                <p>By {{ .Params.author }}</p>
+                <p class="book-availability">{{ .Params.availability }}</p>
+                {{ with .Params.editions }}
+                    <ul class="book-editions">
+                        {{ range . }}
+                            <li><a href="{{ .url }}">{{ .label }}</a></li>
+                        {{ end }}
+                    </ul>
+                {{ end }}
+            </div>
+        </div>
+        {{ .Content }}
+    </article>
+{{ end }}
