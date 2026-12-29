@@ -51,7 +51,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="siteBaseUrl" content="{{ .Site.BaseURL }}">
-    <meta name="author" content="{{ .Site.Params.author }}">
+    {{- $author := .Site.Params.author -}}
+    {{- if and .IsPage (eq .Section "books") -}}
+        {{- $author = .Params.author | default $author -}}
+    {{- end }}
+    <meta name="author" content="{{ $author }}">
     <meta name="description" content="{{ $description }}">
     <meta name="keywords" content="{{ .Site.Params.keywords }}">
     {{ hugo.Generator }}
@@ -101,8 +105,8 @@
 <body class="bilberry-hugo-theme">
     {{ partial "hooks/body-start.html" . }}
 
+    {{ partial "topnav.html" . }}
     <div data-pagefind-ignore>
-        {{ partial "topnav.html" . }}
         {{ partial "header.html" . }}
     </div>
 

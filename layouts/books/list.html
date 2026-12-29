@@ -8,8 +8,11 @@
                     <img src="{{ .Params.cover | relURL }}" alt="{{ .Params.cover_alt }}" loading="lazy">
                     <div>
                         <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+                        <p>By {{ .Params.author }}</p>
                         <p>{{ .Description }}</p>
-                        <p class="book-availability">{{ .Params.availability }}</p>
+                        {{ with .Params.availability }}
+                            <p class="book-availability">{{ . }}</p>
+                        {{ end }}
                     </div>
                 </article>
             {{ end }}

@@ -1,13 +1,7 @@
-{{ if and .Site.Params.permanentTopNav .Site.Params.stickyNav }}
-    <nav class="permanentTopNav sticky">
-{{ else if eq .Site.Params.permanentTopNav true }}
-    <nav class="permanentTopNav">
-{{ else }}
-    <nav>
-{{ end }}
+<nav id="site-navigation" aria-label="Main" data-pagefind-ignore{{ if .Site.Params.permanentTopNav }} class="permanentTopNav{{ if .Site.Params.stickyNav }} sticky{{ end }}"{{ end }}>
     <div class="container">
         <ul class="topnav">
-            {{ range site.Menus.topnav }}
+            {{ range sort site.Menus.topnav "Name" }}
                 {{ $page := .Page }}
                 {{ if and (isset $page.Params "link") (ne $page.Params.link "") }}
                     <li><a href="{{ $page.Params.link | relLangURL }}"

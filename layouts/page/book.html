@@ -7,7 +7,9 @@
                 <h1>{{ .Title }}</h1>
                 <p>{{ .Params.subtitle }}</p>
                 <p>By {{ .Params.author }}</p>
-                <p class="book-availability">{{ .Params.availability }}</p>
+                {{ with .Params.availability }}
+                    <p class="book-availability">{{ . }}</p>
+                {{ end }}
                 {{ with .Params.editions }}
                     <ul class="book-editions">
                         {{ range . }}

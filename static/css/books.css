@@ -8,7 +8,7 @@
 .book-grid {
     display: grid;
     gap: 1.25rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr));
     margin-top: 2rem;
 }
 
@@ -19,14 +19,23 @@
     align-items: start;
 }
 
-.book-card {
-    grid-template-columns: minmax(5rem, 7.5rem) 1fr;
+.bilberry-hugo-theme .main .book-grid > .book-card {
+    grid-template-columns: clamp(5rem, 28%, 8rem) minmax(0, 1fr);
+    width: auto;
+    min-width: 0;
+    margin: 0;
     border-block-start: 1px solid currentColor;
-    padding-top: 1.25rem;
+    padding: 1.5rem;
+}
+
+.bilberry-hugo-theme .main > article.book-page {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0 auto;
 }
 
 .book-detail {
-    grid-template-columns: minmax(8rem, 15rem) 1fr;
+    grid-template-columns: minmax(8rem, 15rem) minmax(0, 1fr);
     margin-block: 1.5rem 2rem;
 }
 
@@ -36,7 +45,20 @@
     height: auto;
 }
 
-.book-card h2,
+.book-card h2 {
+    margin: 0 0 0.8rem;
+    font-size: 2rem;
+    line-height: 1.25;
+}
+
+.book-card p {
+    margin: 0;
+}
+
+.book-card p + p {
+    margin-top: 0.8rem;
+}
+
 .book-detail h1 {
     margin-top: 0;
 }
@@ -52,10 +74,6 @@
 .book-editions a {
     display: inline-block;
     padding-block: 0.35rem;
-}
-
-.home-books-link {
-    margin-top: 0.6rem;
 }
 
 @media (max-width: 38rem) {

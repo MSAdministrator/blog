@@ -1,6 +1,6 @@
 title = "Lets Automate It"
 baseURL = "https://letsautomate.it"
-languageCode = "en-us"
+locale = "en-us"
 
 # Generate the robots.txt file for SEO
 enableRobotsTXT = true
@@ -86,12 +86,12 @@ sectionPagesMenu = "archive"
     # define the icon you want to use for the overlay for the customImage or avatar.
     overlayIcon = "fa-home"
 
-    # always display the top navigation (with pages and search) on non-mobile screens
-    permanentTopNav = false
+    # Keep site navigation visible at the top of every page.
+    permanentTopNav = true
 
     # always display the top navigation when scrolling
     # works only with permanentTopNav = true
-    stickyNav = false
+    stickyNav = true
 
     # show a language chooser in the header
     showHeaderLanguageChooser = false
