@@ -7,6 +7,8 @@ categories: [llm, security]
 tags: [ai, llm, policy, privacy, generative-ai]
 author: "Josh Rickard"
 original_url: "https://scholarship.law.missouri.edu/betr/vol10/iss1/4/"
+sitemap:
+  disable: true
 ---
 
 The rapid commercialization of generative artificial intelligence has produced extraordinary value for technology companies while systematically externalizing costs onto society. Co-authored with J. Scott Christianson, this article provides a review of these externalities across three domains: environmental, human health, and digital infrastructure. The environmental burden includes massive energy and water consumption alongside ecologically destructive mining for rare earth elements and accelerating electronic waste.

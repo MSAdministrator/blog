@@ -57,7 +57,7 @@ sectionPagesMenu = "archive"
 
   # Description and metadata for the search engines
   author = "Josh Rickard"
-  description = "Lets Automate It"
+  description = "Josh Rickard writes about security engineering, threat detection, automation, and AI, and creates practical notebooks for everyday use."
   keywords = "blog,powershell,security,pwsh,python,active,directory,grouppolicy,windows,microsoft"
   images = ["/images/default.jpg"]
 
