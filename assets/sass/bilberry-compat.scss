@@ -1,0 +1,22 @@
+@use 'sass:color';
+
+// Bilberry 4.13 uses the legacy color functions and unitless percentages.
+@function darken($value, $amount) {
+  @return color.adjust($value, $lightness: -$amount * 1%, $space: hsl);
+}
+
+@function lighten($value, $amount) {
+  @return color.adjust($value, $lightness: $amount * 1%, $space: hsl);
+}
+
+@function saturate($value, $amount) {
+  @return color.adjust($value, $saturation: $amount * 1%, $space: hsl);
+}
+
+@function transparentize($value, $amount) {
+  @return color.adjust($value, $alpha: -$amount);
+}
+
+@function invert($value) {
+  @return color.invert($value);
+}

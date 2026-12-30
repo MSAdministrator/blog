@@ -1,5 +1,6 @@
 ---
 title: "About"
+description: "Josh Rickard is a security researcher, software engineer, open-source contributor, and author of practical notebooks."
 date: 2023-01-30T12:51:23-04:00
 draft: false
 
@@ -134,3 +135,7 @@ See [Technical Contributions](/page/open-source-projects/#technical-contribution
 ## Past Presentations
 
 I've presented on detection, automation, phishing, incident response, Windows security, and AI at conferences, universities, and webinars. You can view past presentations and recordings [here](https://letsautomate.it/page/presentations/).
+
+## Books
+
+I also write [practical notebooks](/books/) for organizing online accounts and coordinating cancer care.

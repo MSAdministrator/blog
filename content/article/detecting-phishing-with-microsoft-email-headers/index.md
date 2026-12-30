@@ -7,6 +7,8 @@ categories: [security,phishing,detection]
 tags: [email-security,microsoft-365,office-365,spf,dkim,dmarc,headers,threat-detection,MQL,sublime-security]
 author: "Josh Rickard"
 original_url: "https://sublime.security/blog/getting-started-with-microsoft-email-headers-for-security/"
+sitemap:
+  disable: true
 ---
 
 > I also wrote a companion post on the Sublime Security blog: [Getting started with Microsoft email headers for security](https://sublime.security/blog/getting-started-with-microsoft-email-headers-for-security/). It covers these headers with hunts written for Sublime's MQL. A copy of the original post is archived at the bottom of this page.

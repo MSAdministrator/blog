@@ -1,6 +1,6 @@
 title = "Lets Automate It"
 baseURL = "https://letsautomate.it"
-languageCode = "en-us"
+locale = "en-us"
 
 # Generate the robots.txt file for SEO
 enableRobotsTXT = true
@@ -39,18 +39,25 @@ sectionPagesMenu = "archive"
     pageRef = "/page/papers"
     weight = 4
 
+  [[menus.topnav]]
+    name = "Books"
+    pageRef = "/books"
+    weight = 5
+
 [permalinks]
     posts = ":sections[1:]/:title/"
 
 [params]
   # Custom CSS/JS modules that will be imported by the template.
   # Files are relative to the static/ directory or a URL.
-  css_modules = []
+  css_modules = ["/css/books.css"]
   js_modules = []
+  # Optional HTTPS URL for an existing email signup form.
+  book_newsletter_url = ""
 
   # Description and metadata for the search engines
   author = "Josh Rickard"
-  description = "Lets Automate It"
+  description = "Josh Rickard writes about security engineering, threat detection, automation, and AI, and creates practical notebooks for everyday use."
   keywords = "blog,powershell,security,pwsh,python,active,directory,grouppolicy,windows,microsoft"
   images = ["/images/default.jpg"]
 
@@ -79,12 +86,12 @@ sectionPagesMenu = "archive"
     # define the icon you want to use for the overlay for the customImage or avatar.
     overlayIcon = "fa-home"
 
-    # always display the top navigation (with pages and search) on non-mobile screens
-    permanentTopNav = false
+    # Keep site navigation visible at the top of every page.
+    permanentTopNav = true
 
     # always display the top navigation when scrolling
     # works only with permanentTopNav = true
-    stickyNav = false
+    stickyNav = true
 
     # show a language chooser in the header
     showHeaderLanguageChooser = false

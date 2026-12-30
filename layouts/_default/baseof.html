@@ -31,14 +31,12 @@
   {{ .Scratch.Set "image" (printf "https://www.gravatar.com/avatar/%s?size=200" (md5 .Site.Params.gravatarEMail)) }}
 {{ end }}
 
-{{- if ne .Description "" -}}
-{{ .Scratch.Set "description" (.Description) }}
-{{- else -}}
-{{- if eq .Title .Site.Title -}}
-{{ .Scratch.Set "description" (.Site.Params.description) }}
-{{- else -}}
-{{ .Scratch.Set "description" (printf "%s - %s" (.Title) (.Site.Params.description)) }}
+{{- $description := .Description | plainify | htmlUnescape | strings.TrimSpace -}}
+{{- if and (not $description) .IsPage -}}
+    {{- $description = .Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 156 -}}
 {{- end -}}
+{{- if not $description -}}
+    {{- $description = .Site.Params.description -}}
 {{- end -}}
 
 {{- if eq .Site.Title .Title -}}
@@ -53,8 +51,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="siteBaseUrl" content="{{ .Site.BaseURL }}">
-    <meta name="author" content="{{ .Site.Params.author }}">
-    <meta name="description" content="{{ .Site.Params.description }}">
+    {{- $author := .Site.Params.author -}}
+    {{- if and .IsPage (eq .Section "books") -}}
+        {{- $author = .Params.author | default $author -}}
+    {{- end }}
+    <meta name="author" content="{{ $author }}">
+    <meta name="description" content="{{ $description }}">
     <meta name="keywords" content="{{ .Site.Params.keywords }}">
     {{ hugo.Generator }}
     <title>
@@ -67,7 +69,7 @@
         {{ end }}
     </title>
     <meta itemprop="name" content="{{ .Scratch.Get "title" }}">
-    <meta itemprop="description" content="{{ .Scratch.Get "description" }}">
+    <meta itemprop="description" content="{{ $description }}">
     <meta property="og:site_name" content="{{ .Site.Title }}">
 
     {{ template "_internal/opengraph.html" . }}
@@ -91,7 +93,11 @@
 
     {{ partial "css.html" . }}
 
-    {{ partial "twitter-card.html" . }}
+    {{ if .Params.twitter }}
+        {{ partial "twitter-card.html" . }}
+    {{ else }}
+        {{ template "_internal/twitter_cards.html" . }}
+    {{ end }}
 
     {{ partial "hooks/head-end.html" . }}
 </head>
@@ -99,13 +105,13 @@
 <body class="bilberry-hugo-theme">
     {{ partial "hooks/body-start.html" . }}
 
+    {{ partial "topnav.html" . }}
     <div data-pagefind-ignore>
-        {{ partial "topnav.html" . }}
         {{ partial "header.html" . }}
     </div>
 
-    {{/* Only index single pages (articles), not list pages */}}
-    {{ if and .IsPage (not .IsHome) }}
+    {{/* Index individual pages and the Books landing page. */}}
+    {{ if or .IsPage (and .IsSection (eq .Section "books")) }}
     <div class="main container" data-pagefind-body>
         {{ block "main" . }}{{ end }}
     </div>

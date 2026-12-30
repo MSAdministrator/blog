@@ -1,0 +1,21 @@
+{{ define "main" }}
+    <section class="book-page">
+        <h1>{{ .Title }}</h1>
+        {{ .Content }}
+        <div class="book-grid">
+            {{ range .RegularPages.ByWeight }}
+                <article class="book-card">
+                    <img src="{{ .Params.cover | relURL }}" alt="{{ .Params.cover_alt }}" loading="lazy">
+                    <div>
+                        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+                        <p>By {{ .Params.author }}</p>
+                        <p>{{ .Description }}</p>
+                        {{ with .Params.availability }}
+                            <p class="book-availability">{{ . }}</p>
+                        {{ end }}
+                    </div>
+                </article>
+            {{ end }}
+        </div>
+    </section>
+{{ end }}
